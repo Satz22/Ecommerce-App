@@ -1,11 +1,12 @@
+import { Link } from "react-router-dom";
 import Search from "./Search";
 
-export default function Header() {
+export default function Header({ cartitems }) {
     return(
         <nav className="navbar row">
       <div className="col-12 col-md-3">
         <div className="navbar-brand">
-          <img width="150px" src="./images/logo.png" alt="Store Logo"/>
+          <Link to="/"><img width="150px" src="./images/logo.png" alt="Store Logo"/></Link>
         </div>
       </div>
 
@@ -15,7 +16,7 @@ export default function Header() {
 
       <div className="col-12 col-md-3 mt-4 mt-md-0 text-center">
         <span id="cart" className="ml-3">Cart</span>
-        <span className="ml-1" id="cart_count">2</span>
+        <span className="ml-1" id="cart_count">{cartitems.length}</span>
       </div>
     </nav>
     )

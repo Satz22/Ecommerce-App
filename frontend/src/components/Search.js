@@ -5,7 +5,9 @@ export default function Search({ onSearch }) {
     const [keyword,setKeyword]=useState("");
     const navigate= useNavigate();
     const handleSearch=()=>{
-        navigate('/?keyword='+keyword);}
+        navigate('/search?keyword='+keyword);
+     }
+
     return(  
     <div className="input-group">
           <input
@@ -13,6 +15,7 @@ export default function Search({ onSearch }) {
             type="text"
             id="search_field"
             className="form-control"
+            onBlur={handleSearch}
             placeholder="Enter Product Name ..."
           />
           <div className="input-group-append">
