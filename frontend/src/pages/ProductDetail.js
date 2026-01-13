@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import{ toast } from 'react-toastify';  
 
 export default function ProductDetail({ cartitems, setCartitems }) {
     const [product, setProduct] = useState(null);
@@ -14,11 +15,21 @@ export default function ProductDetail({ cartitems, setCartitems }) {
        const existingItem = cartitems.find(item => item.product._id === product._id);
          if (!existingItem) {
   const newItem = {product, quantity};
-       setCartitems([...cartitems, newItem]);
+       setCartitems((state) => [...state, newItem]);
+       toast('Item Added to Cart Successfully',{type: 'success'});
          }  
      
     }
 
+    function increaseQuantity() {
+      if (product.stock <= quantity) return;
+      setQuantity(quantity + 1);
+    }
+
+    function decreaseQuantity() {
+      if (1 >= quantity) return;
+      setQuantity(quantity - 1);
+    }       
   return (
    product && <div className="container container-fluid">
       <div className="row d-flex justify-content-around">
@@ -51,16 +62,16 @@ export default function ProductDetail({ cartitems, setCartitems }) {
           <p id="product_price">${product.price}</p>
 
           <div className="stockCounter d-inline">
-            <span className="btn btn-danger minus">-</span>
+            <span className="btn btn-danger minus" onClick={decreaseQuantity}>-</span>
 
             <input
               type="number"
               className="form-control count d-inline"
-              value="1"
+              value={quantity}
               readOnly
             />
 
-            <span className="btn btn-primary plus">+</span>
+            <span className="btn btn-primary plus" onClick={increaseQuantity}>+</span>
           </div>
 
           <button
@@ -68,6 +79,7 @@ export default function ProductDetail({ cartitems, setCartitems }) {
             id="cart_btn"
             className="btn btn-primary d-inline ml-4"
             onClick={addToCart}
+            disabled={product.stock===0}
           >
             Add to Cart
           </button>
